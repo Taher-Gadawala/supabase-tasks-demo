@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <h1>My Tasks</h1>
+    <ul id="list"></ul>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const supabaseUrl = "https://pvwgkdssyziborbohldb.supabase.co";
+        const supabaseKey = "sb_publishable_d4XZB50KR7K-qZ3KQjlLew_zEPI-RS-";
+        const db = supabase.createClient(supabaseUrl, supabaseKey);
+
+        async function loadTasks() {
+            const { data, error } = await db.from("tasks").select("*");
+            if (error) {
+                console.log(error);
+                return;
+            }
+            const list = document.getElementById("list");
+            data.forEach(task => {
+                const li = document.createElement("li");
+                li.textContent = task.title + (task.done ? " (done)" : "");
+                list.appendChild(li);
+            });
+        }
+
+        loadTasks();
+    </script>
+</body>
+
+</html>
